@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Confort Bancos — Landing Page
 
-## Getting Started
+Next.js (App Router), TypeScript, Tailwind CSS e Lucide. Página única, estática,
+pronta para a Vercel.
 
-First, run the development server:
+## Rodar no computador
+
+Requer Node.js 20.9 ou superior.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run check    # lint + tipos + build de produção
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publicar
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Envie o conteúdo deste projeto para o repositório no GitHub, **sem** as pastas
+   `node_modules` e `.next`.
+2. Na Vercel: **Add New → Project**, escolha o repositório e clique em **Deploy**.
+   Não é preciso mudar nenhuma configuração.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O endereço `.vercel.app` do projeto é usado automaticamente no canonical, no
+sitemap, no robots.txt e na prévia de compartilhamento.
 
-## Learn More
+## Variáveis de ambiente (todas opcionais)
 
-To learn more about Next.js, take a look at the following resources:
+| Variável | Quando usar |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Ao registrar um domínio próprio, ex.: `https://www.exemplo.com.br` |
+| `NEXT_PUBLIC_GTM_ID` | Para ativar o Google Tag Manager, ex.: `GTM-XXXXXXX` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Depois de criar ou alterar uma variável, faça um novo deploy.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Onde alterar
 
-## Deploy on Vercel
+| O que | Arquivo |
+|---|---|
+| Telefone, mensagem do WhatsApp, endereço, redes sociais, título e descrição | `src/config/site.ts` |
+| Fotos de produtos e clientes, depoimentos, vídeos | `src/content/gallery.ts` |
+| Cores | `src/app/globals.css` |
+| Textos das seções | `src/components/sections/` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Fotos novas: coloque em `src/assets/...` e registre em `gallery.ts` com um texto
+alternativo (`alt`). Produtos usam proporção 4:5 e clientes 1:1.
+Vídeos: `public/videos/<nome>.mp4` e a capa `public/videos/<nome>.jpg`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Rastreamento de conversões
+
+Cada clique nos botões envia um evento ao `window.dataLayer`:
+
+| Evento | `button_location` |
+|---|---|
+| `whatsapp_click` | `header`, `hero`, `products`, `clients`, `footer`, `floating`, `exit_popup` |
+| `directions_click` | `location` |
+| `exit_popup_view` | campo `trigger`: `mouse_top`, `scroll_up`, `tab_return` |
+
+No GTM, crie um acionador de **Evento personalizado** com o nome do evento.
+Antes de ativar pixels ou analytics, avalie a necessidade de aviso de cookies
+(LGPD).
+
+## SEO
+
+- Título, descrição, canonical, Open Graph e favicon.
+- `sitemap.xml` e `robots.txt` (buscadores e robôs de busca de IA liberados).
+- Schema.org `LocalBusiness`, `WebSite` e `WebPage`, apenas com dados visíveis
+  na página: sem horários, preços, notas ou avaliações.
+
+## Pendências de conteúdo
+
+- Confirmar a autorização dos clientes para publicar fotos, vídeos, nomes e
+  mensagens.
+- Os vídeos não têm legendas.
+- Horário de funcionamento não foi informado e por isso não aparece.

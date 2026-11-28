@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Quote } from "lucide-react";
 
+import { Carousel } from "@/components/ui/Carousel";
 import { InstagramIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -22,15 +23,11 @@ export function Clients() {
 
         <h3 className={`mt-10 ${subheading}`}>Depoimentos em vídeo</h3>
         <p className="mt-2 text-silver">
-          Toque para assistir com som.<span className="md:hidden"> Deslize para ver mais.</span>
+          Toque para assistir com som. Arraste para passar mais rápido.
         </p>
-        <ul
-          tabIndex={0}
-          aria-label="Lista de depoimentos em vídeo"
-          className="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 md:flex-wrap md:justify-center md:gap-4 md:overflow-visible md:pb-0"
-        >
+        <Carousel label="Depoimentos em vídeo">
           {videoTestimonials.map((video) => (
-            <li key={video.slug} className="w-[72%] shrink-0 snap-start sm:w-[45%] md:w-[calc(25%-0.75rem)]">
+            <li key={video.slug} className="w-[72%] shrink-0 snap-start sm:w-[45%] md:w-[31%] lg:w-[calc(25%-0.75rem)]">
               <figure className="overflow-hidden rounded-lg border border-line bg-panel">
                 <video
                   controls
@@ -51,21 +48,24 @@ export function Clients() {
               </figure>
             </li>
           ))}
-        </ul>
-        
+        </Carousel>
+
         <h3 className={`mt-16 ${subheading}`}>Entregas realizadas</h3>
-        <ul className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-4">
+        <Carousel label="Fotos das entregas realizadas">
           {clientPhotos.map((photo) => (
-            <li key={photo.alt} className="overflow-hidden rounded-md bg-panel">
+            <li
+              key={photo.alt}
+              className="w-[72%] shrink-0 snap-start overflow-hidden rounded-md bg-panel sm:w-[45%] md:w-[31%] lg:w-[calc(25%-0.75rem)]"
+            >
               <Image
                 src={photo.image}
                 alt={photo.alt}
-                sizes="(min-width: 1152px) 270px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 46vw"
+                sizes="(min-width: 1152px) 270px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, (min-width: 640px) 45vw, 72vw"
                 className="h-auto w-full"
               />
             </li>
           ))}
-        </ul>
+        </Carousel>
 
         <h3 className={`mt-16 ${subheading}`}>Mensagens de clientes</h3>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">

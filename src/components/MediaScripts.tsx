@@ -14,11 +14,11 @@ const script = `
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        load(entry.target);
+        entry.target.querySelectorAll("video[data-poster]").forEach(load);
         observer.unobserve(entry.target);
       });
     }, { rootMargin: "400px" });
-    lazy.forEach(function (video) { observer.observe(video); });
+    document.querySelectorAll("[data-carousel]").forEach(function (box) { observer.observe(box); });
   } else {
     lazy.forEach(load);
   }

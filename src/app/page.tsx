@@ -1,3 +1,4 @@
+import { CarouselScript } from "@/components/CarouselScript";
 import { ExitPopup } from "@/components/ExitPopup";
 import { MediaScripts } from "@/components/MediaScripts";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
@@ -29,6 +30,7 @@ export default function HomePage() {
       <FloatingWhatsApp />
       <ExitPopup />
       <MediaScripts />
+      <CarouselScript />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

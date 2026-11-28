@@ -7,14 +7,14 @@ import { navigation, site } from "@/config/site";
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-1.5 px-3 min-[390px]:gap-2 min-[390px]:px-4 sm:h-20 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-1.5 px-3 min-[390px]:gap-2 min-[390px]:px-4 sm:h-24 sm:px-6">
         <a href="#inicio" className="shrink-0">
           <Image
             src={logo}
             alt={`${site.name} – início`}
-            sizes="(min-width: 640px) 180px, 104px"
+            sizes="(min-width: 640px) 176px, 104px"
             loading="eager"
-            className="h-auto w-[92px] min-[390px]:w-[104px] sm:w-[180px]"
+            className="h-auto w-[92px] min-[390px]:w-[104px] sm:w-[176px]"
           />
         </a>
 

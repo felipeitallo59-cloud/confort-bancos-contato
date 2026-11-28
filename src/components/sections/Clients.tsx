@@ -8,6 +8,10 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { site } from "@/config/site";
 import { clientPhotos, testimonials, videoTestimonials } from "@/content/gallery";
 
+/** A rolagem contínua precisa da lista repetida; a cópia é ignorada por leitores de tela. */
+const loop = <T,>(items: readonly T[]) =>
+  [...items, ...items].map((item, index) => ({ item, index, copy: index >= items.length }));
+
 const subheading = "font-display text-3xl font-bold uppercase italic leading-none text-white";
 
 export function Clients() {
@@ -26,12 +30,18 @@ export function Clients() {
           Toque para assistir com som. Arraste para passar mais rápido.
         </p>
         <Carousel label="Depoimentos em vídeo">
-          {videoTestimonials.map((video) => (
-            <li key={video.slug} className="w-[72%] shrink-0 snap-start sm:w-[45%] md:w-[31%] lg:w-[calc(25%-0.75rem)]">
+          {loop(videoTestimonials).map(({ item: video, index, copy }) => (
+            <li
+              key={index}
+              data-copy={copy || undefined}
+              aria-hidden={copy || undefined}
+              className="w-[72%] shrink-0 sm:w-[45%] md:w-[31%] lg:w-[calc(25%-0.75rem)]"
+            >
               <figure className="overflow-hidden rounded-lg border border-line bg-panel">
                 <video
                   controls
                   playsInline
+                  tabIndex={copy ? -1 : undefined}
                   preload="none"
                   data-poster={`/videos/${video.slug}.jpg`}
                   width={360}
@@ -52,14 +62,16 @@ export function Clients() {
 
         <h3 className={`mt-16 ${subheading}`}>Entregas realizadas</h3>
         <Carousel label="Fotos das entregas realizadas">
-          {clientPhotos.map((photo) => (
+          {loop(clientPhotos).map(({ item: photo, index, copy }) => (
             <li
-              key={photo.alt}
-              className="w-[72%] shrink-0 snap-start overflow-hidden rounded-md bg-panel sm:w-[45%] md:w-[31%] lg:w-[calc(25%-0.75rem)]"
+              key={index}
+              data-copy={copy || undefined}
+              aria-hidden={copy || undefined}
+              className="w-[72%] shrink-0 overflow-hidden rounded-md bg-panel sm:w-[45%] md:w-[31%] lg:w-[calc(25%-0.75rem)]"
             >
               <Image
                 src={photo.image}
-                alt={photo.alt}
+                alt={copy ? "" : photo.alt}
                 sizes="(min-width: 1152px) 270px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, (min-width: 640px) 45vw, 72vw"
                 className="h-auto w-full"
               />

@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 type Props = {
   /** Descrição lida por leitores de tela. */
   label: string;
-  /** Cada filho deve ser um <li> com largura definida e `shrink-0`. */
+  /** <li> com largura definida e `shrink-0`; a lista vem repetida, com `data-copy` na cópia. */
   children: React.ReactNode;
 };
 
@@ -21,7 +21,7 @@ export function Carousel({ label, children }: Props) {
         data-carousel-track
         tabIndex={0}
         aria-label={label}
-        className="flex cursor-grab snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab gap-3 overflow-x-auto [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>
